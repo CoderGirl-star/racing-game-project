@@ -35,7 +35,7 @@ class Car {
 
 
     moveUp(){
-        if (arrowMode == true){
+        if (arrowMode == true){//arrow mode
             this.y -= 10
             if (this.y > windowHeight){
                 this.x = 0

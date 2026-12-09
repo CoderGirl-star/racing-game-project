@@ -18,7 +18,7 @@ let socket = io();
 let newcolour = false;
 let wordJSON;
 let topics;
-let carPositionFactor;
+let carPositionFactor;//all for relative coords
 let xPositionFactor;
 let yPositionFactor;
 let wordListChosen; //boolean flag
@@ -29,14 +29,14 @@ let rightQuestions = []
 let questionCounter;
 let arrowMode = false
 let carDirection = 1
-let hitbox2
+let hitbox2//hitbox
 let time
-let previousTime
+let previousTime//save time
 let gameMode
 const ACCELSPEEDS = [275, 225, 165]//in the order of easy medium hard
 const DECELSPEEDS = [85, 75, 55]
-let GMChosen = false
-let menuMode
+let GMChosen = false//game mode chosen??
+let menuMode//in a menu?? and which one?
 let score
 
 async function setup() {
@@ -54,16 +54,11 @@ async function setup() {
 	img5 = await loadImage("assets/settings.png")
 	img6 = await loadImage("assets/user.png")
 	img7 = await loadImage("assets/end.png")
-	//how to do random from list (from tutorial)
-	//let a = [10, 20, 30, 40, 50];
-	//let i = Math.floor(Math.random() * a.length);
-	//let r = a[i];
-	menuMode = 1
+	menuMode = 1//to load into main menu
 	carPositionFactor = 350 / height + 0.1 //0.1 at home 0.3 normally
 	coordConverter(300, 500)
 	console.log(width, height)//1436,545 home 65% of 545 = roughly 350 1812 764 college
 	//console.log(xPositionFactor,yPositionFactor)
-	//346 219 difference, use min()
 	player = new Car(0, carPositionFactor * height, "blue", 100)//0,350
 	preview = new Car(180, 303, "blue", 0)
 	cars.push(player)
@@ -76,38 +71,35 @@ async function setup() {
 }
 
 function draw() {
-	if (menuMode == 0) {
+	if (menuMode == 0) {//gameplay, no menu
 		frameRate(30)
-		if (gameMode == 2) {
+		if (gameMode == 2) {//hard
 			checkpoint1.direction = "up"
 		}
 		if (carDirection == 1) {
 			player.move()
-			//if (player.x > windowWidth - 400){
-			//carDirection = 3//go up
-			//}
-			while (player.speed > 100) {
+			while (player.speed > 100) {//deceleration after accelerating
 				player.speed -= (time + 10) / 1000
 				console.log(player.speed)
 			}
 		}
 		else if (carDirection == 2) {
 			player.moveLeft()
-			while (player.speed > 100) {
+			while (player.speed > 100) {//deceleration after accelerating
 				player.speed -= (time + 10) / 1000
 				//console.log(player.speed)
 			}
 		}
 		else if (carDirection == 3) {
 			player.moveUp()
-			while (player.speed > 100) {
+			while (player.speed > 100) {//deceleration after accelerating
 				player.speed -= (time + 10) / 1000
 				//console.log(player.speed)
 			}
 		}
 		else if (carDirection == 4) {
 			player.moveDown()
-			while (player.speed > 100) {
+			while (player.speed > 100) {//deceleration after accelerating
 				player.speed -= (time + 10) / 1000
 				//console.log(player.speed)
 			}
@@ -154,27 +146,27 @@ function draw() {
 		noStroke()
 	}
 
-	else if (menuMode == 4) {//end menu
+	else if (menuMode == 4) {//end/stats menu
 		document.getElementsByClassName("container")[0].style.display = "none"
 		image(img7, 0, 0, windowWidth - 100, windowHeight - 150)
 		endStats()
 }
 }
 
-function nextMenu() {
+function nextMenu() {//how to advance menus
 	if (menuMode == 1) {
-		document.getElementById("startButton").style.display = "none"
+		document.getElementById("startButton").style.display = "none"//hide button
 	}
 	menuMode += 1
 }
 
-function endStats(){
+function endStats(){//moved it into a new function so it can be called seperately
 	stroke("white")
 	textSize(20)
 	text("number of right answers: ", 100, 85)
 	text(rightQuestions.length-1 , 100, 115)
 	text("time taken: " + round(millis()/1000,2), 100, 145)
-	score = ((rightQuestions.length-1)/(millis()/1000) *100)*100
+	score = ((rightQuestions.length-1)/(millis()/1000) *100)*100//how score is calculated
 	text("score = " + round(score), 100, 170)
 	for (i = 0; i < wrongQuestions.length; i++){
 			text(wrongQuestions[i].EnglishWord, 200, (windowHeight/2) - i*15)
@@ -197,17 +189,15 @@ function gameModeSelector() {
 	}
 }
 
-function startGameplay() {
+function startGameplay() {//gameplay setup
 	document.getElementById("playButton").style.display = "none"
 	document.getElementById("colourCarMenu").style.display = "none"
-	cars.pop()
+	cars.pop()//remove the preview car
 	menuMode = 0
 }
 
-socket.on("newLang", function (data) {
-	//server gave us newScore
-	//let ids
-	//randomisig happens here
+socket.on("newLang", function (data) {//server gave us newScore
+	//randomising happens here
 	//console.log(data.w)
 	const DATABASE_LENGTH = data.w[0].length
 	let qu = getRandomNumber(DATABASE_LENGTH)
@@ -218,14 +208,14 @@ socket.on("newLang", function (data) {
 		wordJSON = data.w[0][Math.floor(Math.random() * DATABASE_LENGTH)]; //find anohter one. i wanted to delete it but how to do it with getting undefined
 	}
 
-	let abc = getRandomNumber(DATABASE_LENGTH)
+	let abc = getRandomNumber(DATABASE_LENGTH)//3 random numbers
 	let def = getRandomNumber(DATABASE_LENGTH)
 	let hij = getRandomNumber(DATABASE_LENGTH)
-	let wrongword1 = data.w[0][abc];
+	let wrongword1 = data.w[0][abc];//pull 3 random words from the database
 	let wrongword2 = data.w[0][def];
 	let wrongword3 = data.w[0][hij];
 
-	if (wordListChosen == true) {
+	if (wordListChosen == true) {//keep picking words until they match the word list, 
 		while (wordJSON.Topic !== chosenWordList) {
 			wordJSON = data.w[0][Math.floor(Math.random() * DATABASE_LENGTH)]
 		}
@@ -275,7 +265,7 @@ socket.on("newLang", function (data) {
 	outputText("what is " + wordJSON.FrenchWord + " in english?");
 
 });
-function getQuestion2() {
+function getQuestion2() {//it gets the enitre database
 	socket.emit("lang"); //tranferring the message submitScore to server
 }
 
@@ -289,7 +279,7 @@ function getAnswer(clicked) {
 		questionCounter +=1 
 		rightQuestions.push(wordJSON)
 		outputText("well done!")
-		checkpoints[checkpointCounter].directions()
+		checkpoints[checkpointCounter].directions()//go in a certain direction with the appropriate accel/decel
 		//}
 
 	} else {
@@ -298,15 +288,15 @@ function getAnswer(clicked) {
 		questionCounter +=1 
 		wrongQuestions.push(wordJSON)
 		outputText("wrong answer")
-		checkpoints[checkpointCounter].directions()
+		checkpoints[checkpointCounter].directions()//go in a certain direction with the appropriate accel/decel
 	}
 }
 
 
 function changeColour() {
-	let chosenColour = document.getElementById("carColour").value
+	let chosenColour = document.getElementById("carColour").value//the value of the colour picekr
 	cars[0].colour = chosenColour
-	cars[1].colour = chosenColour
+	cars[1].colour = chosenColour//there will only be this many cars
 }
 
 function populateOptions() {
@@ -368,13 +358,13 @@ function keyPressed() {//for arrow mode
 		return false;
 	}
 
-	if (keyCode === 187) {//+=
+	if (keyCode === 187) {//+= arrow mode
 		player.speed = 0
 		arrowMode = true
 		return false;
 	}
 
-	if (keyCode === 70) {
+	if (keyCode === 70) {//statistics screen, press F
 		menuMode = 4
 	}
 
