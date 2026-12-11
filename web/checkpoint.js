@@ -93,6 +93,7 @@ class Checkpoint{
 
 //checkpoints = array, object of some kind that spawns a  neon green line. it can only spawn when dist between 2 points is 100 (restricted where it can spawn) then theres collison.update/draw  
 //each checkpoint object has: position1 and 2 (two points randomly generated between set limits, or random from array), flag of completed or no (resets at end of map) 
+//these are different positions for checkpoints (relative)
 //0.4*width,0.9*height,0.2*width,0.9*height
 //0.85*width,0.9*height,0.25*width,0.6*height
 //0.9*width,0.9*height,0.2*width,0.52*height

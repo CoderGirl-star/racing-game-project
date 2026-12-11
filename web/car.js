@@ -5,7 +5,7 @@ class Car {
         this.colour = colour
         this.speed = speed
     }
-    update() {
+    update() {//the draw code for each car
         //console.log(this.x,this.y)
         fill(this.colour)
         rect(this.x, this.y, 60, 30)
@@ -17,17 +17,17 @@ class Car {
 
 
     move(){
-                let smoothMove = lerp(0,this.speed,0.1)
+                let smoothMove = lerp(0,this.speed,0.1)//move smoothly
                 this.x += smoothMove
-                if (this.x > windowWidth){
+                if (this.x > windowWidth){//respawn
                     this.x = 0
                     this.y = carPositionFactor * height 
-                    this.speed = 100
-                    for (let i = 0; i < checkpoints.length; i++) {
+                    this.speed = 100//reset speed
+                    for (let i = 0; i < checkpoints.length; i++) {//reset checkpoints
                         checkpoints[i].completed = false
                     }
                     checkpointCounter = -1
-                    time = millis()-previousTime
+                    time = millis()-previousTime//save time
                     
             }
             

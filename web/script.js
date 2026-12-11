@@ -23,12 +23,12 @@ let xPositionFactor;
 let yPositionFactor;
 let wordListChosen; //boolean flag
 let chosenWordList;//the player's choice of word list
-let wrong = 0
-let wrongQuestions = []
-let rightQuestions = []
+let wrong = 0//are you wrong, or are you not wrong
+let wrongQuestions = []//all wrong questions
+let rightQuestions = []//all right questions
 let questionCounter;
 let arrowMode = false
-let carDirection = 1
+let carDirection = 1//right
 let hitbox2//hitbox
 let time
 let previousTime//save time
@@ -55,7 +55,7 @@ async function setup() {
 	img6 = await loadImage("assets/user.png")
 	img7 = await loadImage("assets/end.png")
 	menuMode = 1//to load into main menu
-	carPositionFactor = 350 / height + 0.1 //0.1 at home 0.3 normally
+	carPositionFactor = 350 / height + 0.3 //0.1 at home 0.3 normally
 	coordConverter(300, 500)
 	console.log(width, height)//1436,545 home 65% of 545 = roughly 350 1812 764 college
 	//console.log(xPositionFactor,yPositionFactor)
@@ -234,7 +234,7 @@ socket.on("newLang", function (data) {//server gave us newScore
 	}
 
 	let randomWrongs = [];
-	let theQuestion = {
+	let theQuestion = {//the question to be asked, 3 wrong answers, 1 right answer
 		q: wordJSON.FrenchWord,
 		a: [wrongword1.EnglishWord,
 		wrongword2.EnglishWord,
